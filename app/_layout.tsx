@@ -1,24 +1,30 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
+/* eslint-disable @typescript-eslint/no-unused-vars */
+import { ToastBox } from "@/components/ToastBox";
+import { QuietDeskTheme } from "@/constants/theme";
+import * as NavigationBar from "expo-navigation-bar";
+import { Slot } from "expo-router";
+import { TaskProvider } from "@/components/TaskContext";
+import { useEffect } from "react";
+import { GestureHandlerRootView } from "react-native-gesture-handler";
+import Toast from "react-native-toast-message";
+import { initTaskDB } from "@/database/tasksDB";
+import { initSettingsDB } from "@/database/settingsDB";
 
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
-
-export default function RootLayout() {
-  const colorScheme = useColorScheme();
-
+export default function Layout() {
+useEffect(() => {
+  initTaskDB();
+  initSettingsDB(); // 👈 THIS WAS MISSING
+}, []);
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <TaskProvider>
+        <Slot />
+        <Toast
+          config={{
+            centeredToast: (props) => <ToastBox {...props} />,
+          }}
+        />
+      </TaskProvider>
+    </GestureHandlerRootView>
   );
 }

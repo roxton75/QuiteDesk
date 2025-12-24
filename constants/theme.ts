@@ -27,6 +27,29 @@ export const Colors = {
   },
 };
 
+export const QuietDeskTheme = {
+  colors: {
+    background: '#0a0a0aff',
+    card: '#1d1d1d88',
+    textPrimary: '#FFFFFF',
+    textSecondary: '#B8B8B8',
+    purple:"#c192ffff",
+    accentPink: '#ff32d3ff',
+    softBlue: '#41b6ffff',
+    neongreen:'#30faacff',
+    orange:'#ffb13bff',
+    lightGray: '#EBEBEB',
+    iconBox: '#1b1b1bff',
+    iconBoxBorder:"#313131ff"
+  },
+  font: {
+    regular: 'Inter-Regular',
+    medium: 'Inter-Medium',
+    bold: 'Inter-Bold',
+  },
+};
+
+
 export const Fonts = Platform.select({
   ios: {
     /** iOS `UIFontDescriptorSystemDesignDefault` */
