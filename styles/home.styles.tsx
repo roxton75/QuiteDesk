@@ -71,6 +71,8 @@ export const homeStyles = StyleSheet.create({
     paddingVertical: 12,
     paddingHorizontal: 20,
     borderRadius: 14,
+    borderColor: QuietDeskTheme.colors.iconBox,
+    borderWidth: 2,
   },
 
   quoteCard: {
@@ -83,6 +85,8 @@ export const homeStyles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
     alignSelf: "center",
+    borderColor: QuietDeskTheme.colors.iconBox,
+    borderWidth: 2,
   },
 
   quoteText: {
@@ -115,6 +119,8 @@ export const homeStyles = StyleSheet.create({
     width: "90%",
     height: 100,
     borderRadius: 20,
+    borderColor: QuietDeskTheme.colors.iconBox,
+    borderWidth:2,
     alignSelf: "center",
     marginBottom: 10,
     paddingHorizontal: 14,
@@ -129,6 +135,8 @@ export const homeStyles = StyleSheet.create({
     borderRadius: 14,
     justifyContent: "space-evenly",
     alignItems: "center",
+    borderColor: QuietDeskTheme.colors.iconBoxBorder,
+    borderWidth:1,
     zIndex: 1,
   },
 

@@ -7,18 +7,11 @@ import {
   updateTimerStyle,
   updateVibrations,
 } from "@/database/settingsDB";
+import { settingStyles as styles } from "@/styles/settings.styles";
 import * as Haptics from "expo-haptics";
 import { useEffect, useState } from "react";
-import {
-  Platform,
-  Pressable,
-  StatusBar,
-  StyleSheet,
-  Switch,
-  Text,
-  Vibration,
-  View,
-} from "react-native";
+import { Pressable, Switch, Text, Vibration, View } from "react-native";
+
 export default function SettingsScreen() {
   const [timerStyle, setTimerStyle] = useState<"row" | "column">("row");
   const [timerFormat, setTimerFormat] = useState<"normal" | "extended">(
@@ -179,94 +172,3 @@ export default function SettingsScreen() {
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: QuietDeskTheme.colors.background,
-    paddingHorizontal: 20,
-    paddingTop:
-      Platform.OS === "ios"
-        ? StatusBar.currentHeight
-          ? StatusBar.currentHeight + 30
-          : 100
-        : StatusBar.currentHeight
-        ? StatusBar.currentHeight + 25
-        : 70,
-  },
-  header: {
-    fontSize: 40,
-    fontWeight: "700",
-    color: QuietDeskTheme.colors.textPrimary,
-    marginBottom: 20,
-  },
-  card: {
-    backgroundColor: QuietDeskTheme.colors.card,
-    borderRadius: 16,
-    padding: 18,
-    marginBottom: 10,
-  },
-  cardRow: {
-    backgroundColor: QuietDeskTheme.colors.card,
-    paddingVertical: 16,
-    borderRadius: 16,
-    padding: 16,
-    marginBottom: 10,
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-  },
-  cardHeader: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    marginBottom: 12,
-  },
-  cardTitle: {
-    fontSize: 20,
-    fontWeight: "700",
-  },
-  pill: {
-    backgroundColor: QuietDeskTheme.colors.background,
-    borderColor: QuietDeskTheme.colors.iconBoxBorder,
-    borderWidth: 1,
-    paddingHorizontal: 28,
-    marginVertical: 6,
-    paddingVertical: 8,
-    borderRadius: 8,
-  },
-  pillText: {
-    color: QuietDeskTheme.colors.textPrimary,
-    fontSize: 12,
-    fontWeight: "600",
-  },
-  row: {
-    flexDirection: "row",
-    gap: 12,
-  },
-  bigCard: {
-    flex: 1,
-    backgroundColor: QuietDeskTheme.colors.card,
-    borderRadius: 14,
-    borderColor: QuietDeskTheme.colors.iconBox,
-    borderWidth: 2,
-    paddingVertical: 24,
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  bigCardActive: {
-    backgroundColor: QuietDeskTheme.colors.background,
-    borderWidth: 1,
-    borderColor: QuietDeskTheme.colors.iconBox,
-  },
-  bigText: {
-    color: QuietDeskTheme.colors.textPrimary,
-    fontSize: 32,
-    fontWeight: "700",
-  },
-  version: {
-    color: QuietDeskTheme.colors.textSecondary,
-    fontSize: 14,
-    paddingVertical: 16,
-  },
-});

@@ -10,6 +10,7 @@ import { Accelerometer } from "expo-sensors";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import {
+  DeviceEventEmitter,
   Easing,
   Image,
   Platform,
@@ -29,13 +30,13 @@ import { initTaskDB } from "@/database/tasksDB";
 import { useFocusEffect } from "@react-navigation/native";
 
 type SoundKey =
-| "appointed"
-| "start"
-| "tap"
-| "timesUp"
-| "reset"
-| "toggle"
-| "pause";
+  | "appointed"
+  | "start"
+  | "tap"
+  | "timesUp"
+  | "reset"
+  | "toggle"
+  | "pause";
 
 export default function HomeScreen() {
   const [totalTime, setTotalTime] = useState(15);
@@ -46,9 +47,25 @@ export default function HomeScreen() {
 
   // const layoutAnim = useRef(new RNAnimated.Value(0)).current;
 
+  useEffect(() => {
+    const subscription = DeviceEventEmitter.addListener(
+      "TIMER_ACTION",
+      (action: "ACTION_START" | "ACTION_PAUSE" | "ACTION_RESET") => {
+        if (action === "ACTION_START") setIsRunning(true);
+        if (action === "ACTION_PAUSE") setIsRunning(false);
+        if (action === "ACTION_RESET") {
+          setSeconds(totalTime);
+          setFill(0);
+          setIsRunning(false);
+        }
+      }
+    );
+
+    return () => subscription.remove(); // ✅ VALID
+  }, [totalTime]);
+
   const [vibrationsEnabled, setVibrationsEnabled] = useState(true);
 
-  
   // UI interactions → respects settings
   const vibrateUI = () => {
     if (!vibrationsEnabled) return;
@@ -76,10 +93,6 @@ export default function HomeScreen() {
 
   // near top of HomeScreen
   const [showDialog, setShowDialog] = useState(false);
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const [currentTaskName, setCurrentTaskName] = useState(
-    "Reading Chapter 3 📖"
-  );
 
   const [timerFormat, setTimerFormat] = useState<"normal" | "extended">(
     "normal"
@@ -87,20 +100,6 @@ export default function HomeScreen() {
   const [timerStyle, setTimerStyle] = useState<"row" | "column">("row");
 
   const { assignedTask } = useTask();
-
-  // const isColumn = timerStyle === "column";
-
-  // const timerFontSize = isColumn ? 44 : 56;
-  // const timerLineHeight = isColumn ? 48 : 64;
-
-  // useEffect(() => {
-  //   RNAnimated.timing(layoutAnim, {
-  //     toValue: timerStyle === "row" ? 0 : 1,
-  //     duration: 260,
-  //     easing: Easing.out(Easing.ease),
-  //     useNativeDriver: true,
-  //   }).start();
-  // }, [layoutAnim, timerStyle]);
 
   const prevFormatRef = useRef<"normal" | "extended">(timerFormat);
 
@@ -353,7 +352,7 @@ export default function HomeScreen() {
             setIsRunning(false);
             setTimerActive(false);
 
-      vibrateCritical();
+            vibrateCritical();
 
             if (soundOn) playSound("timesUp");
 
@@ -595,7 +594,7 @@ export default function HomeScreen() {
 
   const moveControlPanelUp = () => {
     RNAnimated.timing(controlPanelY, {
-      toValue: -85, // adjust this until it reaches switch row position
+      toValue: -45, // adjust this until it reaches switch row position
       duration: 450,
       easing: Easing.out(Easing.quad),
       useNativeDriver: true,
@@ -710,18 +709,6 @@ export default function HomeScreen() {
               />
               <View style={styles.timerOverlay}>
                 {timerStyle === "row" ? (
-                  // <Text
-                  //   style={[
-                  //     styles.timerText,
-                  //     {
-                  //       color: isRunning
-                  //         ? QuietDeskTheme.colors.textSecondary
-                  //         : QuietDeskTheme.colors.textPrimary,
-                  //     },
-                  //   ]}
-                  // >
-                  //   {getTimeParts(seconds).join(":")}
-                  // </Text>
                   <Text
                     style={[
                       styles.timerText,
@@ -853,7 +840,7 @@ export default function HomeScreen() {
               playIOSSound("tap");
               //if (soundOn) playSound("tap");
               vibrateUI();
-            
+
               //setSoundOn((s) => !s);
             }}
             onPressIn={() => handleIconPressIn(lockScale)}
@@ -927,7 +914,7 @@ export default function HomeScreen() {
             disabled={isUIBlocked}
             onPress={() => {
               //if (soundOn) playSound("tap");
-             vibrateUI();
+              vibrateUI();
               playIOSSound("tap");
               handleFocusToggle();
               //setSoundOn((s) => !s);
@@ -988,7 +975,7 @@ export default function HomeScreen() {
 
         <SessionDialog
           visible={showDialog}
-          taskName={currentTaskName}
+          taskName={assignedTask ? assignedTask.title : "No task assigned"}
           onClose={() => setShowDialog(false)}
         />
       </View>
